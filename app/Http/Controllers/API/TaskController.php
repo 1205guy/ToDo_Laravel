@@ -19,7 +19,7 @@ class TaskController extends Controller
     {
         $user = Auth::user();
         $tasks = $user->tasks()
-            ->select('id', 'title', 'is_completed')
+            ->select('id', 'title', 'description','is_completed')
             ->paginate(10);
 
         return TaskResource::collection($tasks)->additional([
